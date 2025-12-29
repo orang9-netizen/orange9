@@ -1,0 +1,9 @@
+{
+  "name": "Orang9",
+  "description": "An advanced AI-driven nutrition and fitness ecosystem with visual food recognition, voice logging, and predictive health analytics.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
