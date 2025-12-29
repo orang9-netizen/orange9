@@ -393,7 +393,8 @@ const MindLab: React.FC = () => {
   );
 };
 
-const TabBtn = ({ children, active, onClick }: { children: any, active: boolean, onClick: () => void }) => (
+// Fix: Explicitly typed as React.FC to ensure children prop is correctly handled by the JSX compiler
+const TabBtn: React.FC<{ children: React.ReactNode, active: boolean, onClick: () => void }> = ({ children, active, onClick }) => (
   <button 
     onClick={onClick}
     className={`px-6 py-2.5 rounded-[18px] text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${active ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-400 hover:text-slate-600'}`}

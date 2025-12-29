@@ -99,7 +99,8 @@ const PulseJournal: React.FC = () => {
       </header>
 
       <div className="space-y-12 pb-20">
-        {Object.keys(groupedEntries).length > 0 ? Object.entries(groupedEntries).map(([date, items]) => (
+        {/* Fix: Explicitly cast Object.entries result to ensure type safety for 'items' */}
+        {Object.keys(groupedEntries).length > 0 ? (Object.entries(groupedEntries) as [string, JournalEntry[]][]).map(([date, items]) => (
           <div key={date} className="relative">
             <div className="sticky top-0 z-20 py-4 bg-slate-50/80 backdrop-blur-md mb-8">
                <div className="flex items-center gap-3">
@@ -131,7 +132,8 @@ const PulseJournal: React.FC = () => {
   );
 };
 
-const DailySummary = ({ items }: { items: JournalEntry[] }) => {
+// Fix: Explicitly typed as React.FC to ensure children and key are handled correctly by the JSX compiler
+const DailySummary: React.FC<{ items: JournalEntry[] }> = ({ items }) => {
   const caloriesIn = items.filter(i => i.type === 'food').reduce((sum, i) => sum + (i as any).data.calories, 0);
   const caloriesOut = items.filter(i => i.type === 'workout').reduce((sum, i) => sum + (i as any).data.caloriesBurned, 0);
   const net = caloriesIn - caloriesOut;
@@ -151,7 +153,8 @@ const DailySummary = ({ items }: { items: JournalEntry[] }) => {
   );
 };
 
-const TimelineEntry = ({ entry, isLast }: { entry: JournalEntry, isLast: boolean }) => {
+// Fix: Explicitly typed as React.FC to ensure key prop is handled correctly by the JSX compiler
+const TimelineEntry: React.FC<{ entry: JournalEntry, isLast: boolean }> = ({ entry, isLast }) => {
   const time = new Date(entry.data.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   return (
@@ -226,7 +229,8 @@ const TimelineEntry = ({ entry, isLast }: { entry: JournalEntry, isLast: boolean
   );
 };
 
-const MacroPill = ({ label, val }: { label: string, val: number }) => (
+// Fix: Explicitly typed as React.FC to ensure usage in JSX is correctly handled
+const MacroPill: React.FC<{ label: string, val: number }> = ({ label, val }) => (
   <div className="flex items-center gap-1.5">
     <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{label}</span>
     <span className="text-[10px] font-black text-slate-800">{val}g</span>
